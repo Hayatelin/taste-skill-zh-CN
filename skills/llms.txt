@@ -1,0 +1,13 @@
+taste-skill: 缺省的设计 skill（v2 实验版）。读懂 brief、推论设计语言、调校三个旋钮（VARIANCE / MOTION / DENSITY），然后产出不像套版的 landing page、作品集与改版设计。包含 brief 推论、设计系统对照表、em dash 禁令、GSAP 代码骨架、硬性规则起飞前检查。正朝 v2.0.0 稳定版持续迭代中。
+taste-skill-v1: taste-skill 的原始 v1 版本，为依赖其精确行为的项目保留。目前缺省版本是 `design-taste-frontend`（v2 实验版）。
+gpt-taste: 顶尖 Awwwards 等级的前端设计与 GSAP 动效 skill，用于产生高级、确定性、反 slop 的 UI。
+image-to-code-skill: 图片优先的前端 skill，用于产生高级网站参考图、深入分析它们，并实现出相符的代码。
+imagegen-frontend-web: 纯图片生成 skill，用于制作高级网站设计参考图。不写代码。
+imagegen-frontend-mobile: 纯图片生成 skill，用于制作高级移动 App 界面概念与流程。不写代码。
+brandkit: 纯图片生成 skill，用于制作高级品牌识别总览图，包含 logo 概念、识别系统、色盘、字体排版与 mockup。不写代码。
+redesign-skill: 用于升级既有项目，稽核并修正设计问题。
+soft-skill: 专注于昂贵、柔和的 UI 质感，搭配高级字体、留白、深度与流畅动画。
+output-skill: 防止 AI 偷懒、跳过代码区块或使用占位注释。
+minimalist-skill: 强制干净、编辑风格的接口（Notion/Linear 风），采用严格的单色色盘。
+brutalist-skill: 原始的机械感接口、瑞士风格字体排版、极端的尺度对比。（Beta）
+stitch-skill: 兼容 Google Stitch 的语意化设计规则，用于高级 AI UI 生成。
