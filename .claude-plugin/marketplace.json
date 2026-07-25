@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "taste-skill-zh-CN",
+  "description": "Taste Skill 简体中文版：让 AI 做出来的界面不再有 AI 味，涵盖布局、字体排版、动效与间距的设计规范。",
+  "owner": {
+    "name": "VictorLin",
+    "url": "https://github.com/Hayatelin"
+  },
+  "plugins": [
+    {
+      "name": "taste-skill-zh-CN",
+      "description": "Taste Skill 简体中文版：让 AI 做出来的界面不再有 AI 味，涵盖布局、字体排版、动效与间距的设计规范。",
+      "source": "./",
+      "category": "design"
+    }
+  ]
+}

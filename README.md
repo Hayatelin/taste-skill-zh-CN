@@ -58,6 +58,15 @@ taste-skill 的做法是在动手之前先强制 agent 读懂情境——这是�
 
 ### Claude Code
 
+**方式一：plugin marketplace（最快）**
+
+```
+/plugin marketplace add Hayatelin/taste-skill-zh-CN
+/plugin install taste-skill-zh-CN@taste-skill-zh-CN
+```
+
+**方式二：手动复制**
+
 ```bash
 git clone https://github.com/Hayatelin/taste-skill-zh-CN.git
 cp -r taste-skill-zh-CN/skills/* ~/.claude/skills/
@@ -106,7 +115,7 @@ cp -r taste-skill-zh-CN/skills/taste-skill ~/.claude/skills/
 
 **完整翻译，没有摘要。** 15 个文件、约 6800 行，包含 1206 行的主 skill，全部逐节对照翻译，章节、表格、代码区块数与原文一致。
 
-**设计术语保留英文或中英并列。** hero、CTA、above the fold、bento grid、full-bleed、negative space、type scale 这些词，台湾设计圈本来就讲英文，翻成中文反而看不懂。首次出现时以“中文（英文）”呈现，之后保留英文。
+**设计术语保留英文或中英并列。** hero、CTA、above the fold、bento grid、full-bleed、negative space、type scale 这些词，中文设计圈本来就讲英文，翻成中文反而看不懂。首次出现时以“中文（英文）”呈现，之后保留英文。
 
 **风格名称不翻。** brutalist、glassmorphism、minimalist、Neo-Grotesque 是专有风格名，翻掉就查不到资料了。
 
