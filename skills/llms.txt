@@ -5,7 +5,7 @@ image-to-code-skill: 图片优先的前端 skill，用于产生高级网站参�
 imagegen-frontend-web: 纯图片生成 skill，用于制作高级网站设计参考图。不写代码。
 imagegen-frontend-mobile: 纯图片生成 skill，用于制作高级移动 App 界面概念与流程。不写代码。
 brandkit: 纯图片生成 skill，用于制作高级品牌识别总览图，包含 logo 概念、识别系统、色盘、字体排版与 mockup。不写代码。
-redesign-skill: 用于升级既有项目，稽核并修正设计问题。
+redesign-skill: 用于升级既有项目，审计并修正设计问题。
 soft-skill: 专注于昂贵、柔和的 UI 质感，搭配高级字体、留白、深度与流畅动画。
 output-skill: 防止 AI 偷懒、跳过代码区块或使用占位注释。
 minimalist-skill: 强制干净、编辑风格的接口（Notion/Linear 风），采用严格的单色色盘。

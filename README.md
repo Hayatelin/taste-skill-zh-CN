@@ -22,13 +22,13 @@ taste-skill 的做法是在动手之前先强制 agent 读懂情境——这是�
 
 ## 内容
 
-**内核设计 skill**
+**核心设计 skill**
 
 | Skill | 用途 |
 |---|---|
 | `taste-skill` | 主 skill。landing page、作品集、改版的完整设计规范（1200 行） |
 | `taste-skill-v1` | 前一代版本，规则较精简，适合轻量使用 |
-| `redesign-skill` | 改版专用：先稽核现况，再决定保留什么、翻掉什么 |
+| `redesign-skill` | 改版专用：先审计现况，再决定保留什么、翻掉什么 |
 | `output-skill` | 产出格式规范 |
 
 **风格模块**

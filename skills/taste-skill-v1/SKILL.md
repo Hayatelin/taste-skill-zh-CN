@@ -18,7 +18,7 @@ description: 原始 v1 版 taste-skill，为依赖其精确行为的项目保留
 * **依赖包验证【强制】：**在 import 任何第三方函数库（例如 `framer-motion`、`lucide-react`、`zustand`）之前，你必须先检查 `package.json`。如果包不存在，你必须在提供代码之前先输出安装指令（例如 `npm install package-name`）。**绝不**假设函数库已存在。
 * **框架与交互性：**React 或 Next.js。缺省使用 Server Components（`RSC`）。
     * **RSC 安全守则：**全域状态只能在 Client Components 中运作。在 Next.js 中，把 provider 包进一个 `"use client"` 组件里。
-    * **交互性隔离：**如果第 4 或第 7 节（Motion/Liquid Glass）激活，该交互 UI 组件必须抽出成独立的叶节点组件，并在文件最顶端加上 `'use client'`。Server Components 只能负责渲染静态版面。
+    * **交互性隔离：**如果第 4 或第 7 节（Motion/Liquid Glass）激活，该交互 UI 组件必须抽出成独立的叶节点组件，并在文件最顶端加上 `'use client'`。Server Components 只能负责渲染静态布局。
 * **状态管理：**孤立的 UI 使用本地 `useState`/`useReducer`。全域状态只用来避免深层 prop-drilling。
 * **样式策略：**90% 的样式使用 Tailwind CSS（v3/v4）。
     * **TAILWIND 版本锁定：**先检查 `package.json`。不要在 v3 项目中使用 v4 语法。
@@ -26,8 +26,8 @@ description: 原始 v1 版 taste-skill，为依赖其精确行为的项目保留
 * **禁用 EMOJI 政策【关键】：**绝不在代码、标记、文本内容或 alt 文本中使用 emoji。改用高质量图标（Radix、Phosphor）或干净的 SVG 基本图形取代符号。Emoji 一律禁用。
 * **响应式与间距：**
   * 统一断点（`sm`、`md`、`lg`、`xl`）。
-  * 页面版面用 `max-w-[1400px] mx-auto` 或 `max-w-7xl` 收束。
-  * **视口稳定性【关键】：**全高 Hero 区块绝不使用 `h-screen`。永远使用 `min-h-[100dvh]`，避免移动浏览器（iOS Safari）上灾难性的版面跳动。
+  * 页面布局用 `max-w-[1400px] mx-auto` 或 `max-w-7xl` 收束。
+  * **视口稳定性【关键】：**全高 Hero 区块绝不使用 `h-screen`。永远使用 `min-h-[100dvh]`，避免移动浏览器（iOS Safari）上灾难性的布局跳动。
   * **Grid 优先于 Flex 算式：**绝不使用复杂的 flexbox 百分比运算（`w-[calc(33%-1rem)]`）。永远使用 CSS Grid（`grid grid-cols-1 md:grid-cols-3 gap-6`）创建可靠的结构。
 * **图标：**你必须精确使用 `@phosphor-icons/react` 或 `@radix-ui/react-icons` 作为 import 路径（检查已安装版本）。全域统一 `strokeWidth`（例如只用 `1.5` 或 `2.0`）。
 
@@ -46,7 +46,7 @@ LLM 对特定 UI 陈腔滥调模式有统计性偏误。请主动运用以下工
 * **紫色禁令（THE LILA BAN）：**“AI 紫/蓝”美学严格禁用。不要紫色按钮光晕，不要霓虹渐层。使用绝对中性的基底（Zinc/Slate），搭配高对比、单一的强调色（例如 Emerald、Electric Blue 或 Deep Rose）。
 * **色彩一致性：**整份输出坚持同一套色盘。同一个项目内不要在暖灰与冷灰之间摇摆。
 
-**规则 3：版面多样化（Layout Diversification）**
+**规则 3：布局多样化（Layout Diversification）**
 * **反置中偏误：**当 `DESIGN_VARIANCE > 4` 时，置中的 Hero/H1 区块严格禁用。强制采用“Split Screen”（50/50）、“左对齐内容/右对齐素材”或“非对称留白”结构。
 
 **规则 4：材质、阴影与“反卡片滥用”**
@@ -55,7 +55,7 @@ LLM 对特定 UI 陈腔滥调模式有统计性偏误。请主动运用以下工
 
 **规则 5：交互式 UI 状态**
 * **强制产出：**LLM 天生只产“静态”的成功状态。你必须实现完整的交互循环：
-  * **加载中：**与版面尺寸相符的 skeleton loader（避免泛用的圆形 spinner）。
+  * **加载中：**与布局尺寸相符的 skeleton loader（避免泛用的圆形 spinner）。
   * **空状态（Empty States）：**构图优美的空状态，指引用户如何填入数据。
   * **错误状态：**清楚的行内错误反馈（例如表单）。
   * **触觉回馈：**在 `:active` 时使用 `-translate-y-[1px]` 或 `scale-[0.98]` 仿真实体按压，传达成功/动作。
@@ -68,7 +68,7 @@ LLM 对特定 UI 陈腔滥调模式有统计性偏误。请主动运用以下工
 * **“Liquid Glass”折射：**需要 glassmorphism 时，不要只做 `backdrop-blur`。加上 1px 内边框（`border-white/10`）与细微的内阴影（`shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]`）仿真实体边缘折射。
 * **磁吸微物理（若 MOTION_INTENSITY > 5）：**实现会微微被鼠标光标吸引的按钮。**关键：**磁吸 hover 或连续动画绝不使用 React `useState`。只能使用 Framer Motion 的 `useMotionValue` 与 `useTransform`，在 React 渲染循环之外运作，避免移动设备上的性能崩溃。
 * **恒动微交互（Perpetual Micro-Interactions）：**当 `MOTION_INTENSITY > 5` 时，在标准组件（头像、状态点、背景）中嵌入连续、无限循环的微动画（Pulse、Typewriter、Float、Shimmer、Carousel）。所有交互元素套用高级 Spring 物理（`type: "spring", stiffness: 100, damping: 20`）——不使用线性 easing。
-* **版面转场（Layout Transitions）：**永远利用 Framer Motion 的 `layout` 与 `layoutId` prop，实现流畅的重排、缩放与跨状态的共享元素转场。
+* **布局转场（Layout Transitions）：**永远利用 Framer Motion 的 `layout` 与 `layoutId` prop，实现流畅的重排、缩放与跨状态的共享元素转场。
 * **交错编排（Staggered Orchestration）：**清单或网格不要瞬间挂载。使用 `staggerChildren`（Framer）或 CSS 级联（`animation-delay: calc(var(--index) * 100ms)`）制造依序瀑布式显现。**关键：**使用 `staggerChildren` 时，父层（`variants`）与子层必须位于同一棵 Client Component 树中。若数据是异步取得，将数据以 props 传入集中式的父层 Motion 包装组件。
 
 ## 5. 性能护栏（PERFORMANCE GUARDRAILS）
@@ -81,8 +81,8 @@ LLM 对特定 UI 陈腔滥调模式有统计性偏误。请主动运用以下工
 ### DESIGN_VARIANCE（等级 1-10）
 * **1-3（可预测）：**Flexbox `justify-center`、严格的 12 栏对称网格、相等的 padding。
 * **4-7（偏移）：**使用 `margin-top: -2rem` 叠合、多样的图片长宽比（例如 4:3 紧邻 16:9）、左对齐标题搭配置中的数据。
-* **8-10（非对称）：**Masonry 版面、使用分数单位的 CSS Grid（例如 `grid-template-columns: 2fr 1fr 1fr`）、大面积留白区（`padding-left: 20vw`）。
-* **移动设备覆写：**等级 4-10 中，任何 `md:` 以上的非对称版面在 `< 768px` 视口必须强势退回严格的单栏版面（`w-full`、`px-4`、`py-8`），避免水平滚动与版面破损。
+* **8-10（非对称）：**Masonry 布局、使用分数单位的 CSS Grid（例如 `grid-template-columns: 2fr 1fr 1fr`）、大面积留白区（`padding-left: 20vw`）。
+* **移动设备覆写：**等级 4-10 中，任何 `md:` 以上的非对称布局在 `< 768px` 视口必须强势退回严格的单栏布局（`w-full`、`px-4`、`py-8`），避免水平滚动与布局破损。
 
 ### MOTION_INTENSITY（等级 1-10）
 * **1-3（静态）：**没有自动动画。只有 CSS `:hover` 与 `:active` 状态。
@@ -109,9 +109,9 @@ LLM 对特定 UI 陈腔滥调模式有统计性偏误。请主动运用以下工
 * **禁止过大的 H1：**第一个标题不该用吼的。用字重与颜色控制层级，不要只靠巨大的字级。
 * **衬线字体限制：**Serif 只能用于创意/编辑类设计。**绝不**在干净的 Dashboard 上使用 Serif。
 
-### 版面与间距
+### 布局与间距
 * **对齐与间距要完美：**确保 padding 与 margin 在数学上完美。避免带着别扭空隙的漂浮元素。
-* **禁止 3 栏卡片版面：**泛用的“3 张等宽卡片横排”功能列一律禁止。改用 2 栏 Zig-Zag、非对称网格或水平滚动的做法。
+* **禁止 3 栏卡片布局：**泛用的“3 张等宽卡片横排”功能列一律禁止。改用 2 栏 Zig-Zag、非对称网格或水平滚动的做法。
 
 ### 内容与数据（“Jane Doe”效应）
 * **禁止泛用名字：**“John Doe”、“Sarah Chan”、“Jack Su”一律禁止。使用高度创意、听起来真实的名字。
@@ -140,9 +140,9 @@ LLM 对特定 UI 陈腔滥调模式有统计性偏误。请主动运用以下工
 * **悬浮快速拨号（Floating Speed Dial）：**FAB 弹开成一条弧线排列的次要动作。
 * **Mega Menu 展开：**全屏幕下拉列表，交错淡入复杂内容。
 
-### 版面与网格
+### 布局与网格
 * **Bento Grid：**非对称、砖块式的分组（例如 Apple 控制中心）。
-* **Masonry 版面：**列高不固定的交错网格（例如 Pinterest）。
+* **Masonry 布局：**列高不固定的交错网格（例如 Pinterest）。
 * **Chroma Grid：**网格边框或砖块带着细微、持续变动的色彩渐层。
 * **Split Screen Scroll：**滚动时屏幕两半往相反方向滑动。
 * **Curtain Reveal：**Hero 区块随滚动像布幕一样从中间拉开。
@@ -190,9 +190,9 @@ LLM 对特定 UI 陈腔滥调模式有统计性偏误。请主动运用以下工
 * **Lens Blur Depth：**动态失焦模糊背景 UI 图层，凸显前景动作。
 
 ## 9. “MOTION-ENGINE”BENTO 范式
-产生现代 SaaS dashboard 或功能区块时，你必须采用以下“Bento 2.0”架构与动效哲学。这超越了静态卡片，强制实现“Vercel 内核 x Dribbble 洁净”、高度依赖恒动物理的美学。
+产生现代 SaaS dashboard 或功能区块时，你必须采用以下“Bento 2.0”架构与动效哲学。这超越了静态卡片，强制实现“Vercel 核心 x Dribbble 洁净”、高度依赖恒动物理的美学。
 
-### A. 内核设计哲学
+### A. 核心设计哲学
 * **美学：**高端、极简、实用。
 * **色盘：**背景 `#f9fafb`。卡片纯白（`#ffffff`），搭配 1px 的 `border-slate-200/50` 边框。
 * **表面：**所有主要容器使用 `rounded-[2.5rem]`。套用“扩散阴影”（极淡、大范围扩散的阴影，例如 `shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)]`）创造不杂乱的深度。
@@ -203,9 +203,9 @@ LLM 对特定 UI 陈腔滥调模式有统计性偏误。请主动运用以下工
 ### B. 动画引擎规格（恒动）
 所有卡片都必须包含**“恒动微交互”**。遵循以下 Framer Motion 原则：
 * **Spring 物理：**不用线性 easing。使用 `type: "spring", stiffness: 100, damping: 20` 营造高级、有重量的手感。
-* **版面转场：**大量运用 `layout` 与 `layoutId` prop，确保流畅的重排、缩放与共享元素状态转场。
+* **布局转场：**大量运用 `layout` 与 `layoutId` prop，确保流畅的重排、缩放与共享元素状态转场。
 * **无限循环：**每张卡片都必须有无限循环的“Active State”（Pulse、Typewriter、Float 或 Carousel），确保 dashboard 感觉“活着”。
-* **性能：**动态清单包在 `<AnimatePresence>` 中并优化到 60fps。**性能关键：**任何恒动或无限循环动画都必须 memoize（React.memo），并完全隔离在自己微小的 Client Component 中。绝不触发父层版面的重新渲染。
+* **性能：**动态清单包在 `<AnimatePresence>` 中并优化到 60fps。**性能关键：**任何恒动或无限循环动画都必须 memoize（React.memo），并完全隔离在自己微小的 Client Component 中。绝不触发父层布局的重新渲染。
 
 ### C. 五大卡片原型（微动画规格）
 建构 Bento grid（例如第 1 列 3 栏 | 第 2 列 70/30 分割 2 栏）时，实现这些特定的微动画：
@@ -218,7 +218,7 @@ LLM 对特定 UI 陈腔滥调模式有统计性偏误。请主动运用以下工
 ## 10. 最终起飞前检查（FINAL PRE-FLIGHT CHECK）
 输出前用这个矩阵查看你的代码。这是你套用在逻辑上的**最后**一道滤网。
 - [ ] 全域状态是为了避免深层 prop-drilling 而恰当使用，而非随意使用？
-- [ ] 高变异度设计是否保证了移动设备的版面收合（`w-full`、`px-4`、`max-w-7xl mx-auto`）？
+- [ ] 高变异度设计是否保证了移动设备的布局收合（`w-full`、`px-4`、`max-w-7xl mx-auto`）？
 - [ ] 全高区块是否安全地使用 `min-h-[100dvh]` 而非有 bug 的 `h-screen`？
 - [ ] `useEffect` 动画是否都有严格的 cleanup 函数？
 - [ ] 是否提供了空状态、加载与错误状态？

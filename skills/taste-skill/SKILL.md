@@ -1,6 +1,6 @@
 ---
 name: design-taste-frontend
-description: 防止 AI 味（anti-slop）的前端设计 skill，适用于 landing page、作品集与改版案。Agent 会先读懂需求、推断正确的设计方向，并产出不像套模板的接口。适用时采用真实的设计系统、改版案先做盘点稽核、出货前运行严格的 pre-flight 检查。Anti-slop frontend skill for landing pages, portfolios, and redesigns.
+description: 防止 AI 味（anti-slop）的前端设计 skill，适用于 landing page、作品集与改版案。Agent 会先读懂需求、推断正确的设计方向，并产出不像套模板的接口。适用时采用真实的设计系统、改版案先做盘点审计、发布前运行严格的 pre-flight 检查。Anti-slop frontend skill for landing pages, portfolios, and redesigns.
 ---
 
 # tasteskill：Anti-Slop 前端设计 Skill
@@ -40,15 +40,15 @@ description: 防止 AI 味（anti-slop）的前端设计 skill，适用于 landi
 
 ---
 
-## 1. 三个转盘（THE THREE DIALS：内核设置）
+## 1. 三个转盘（THE THREE DIALS：核心设置）
 
-完成设计判读后，设置三个转盘（dial）。下面所有版面（layout）、动态、密度的决策都由这三个值把关。
+完成设计判读后，设置三个转盘（dial）。下面所有布局（layout）、动态、密度的决策都由这三个值把关。
 
 * **`DESIGN_VARIANCE: 8`**——1 = 完美对称，10 = 艺术式混乱
 * **`MOTION_INTENSITY: 6`**——1 = 静态，10 = 电影感 / 物理仿真
 * **`VISUAL_DENSITY: 4`**——1 = 美术馆 / 留白通透，10 = 驾驶舱 / 数据密集
 
-**基准值：**`8 / 6 / 4`。除非设计判读另有指示，否则使用这组。不要叫用户来改这个文件——调整值的覆写在对话中进行。
+**基准值：**`8 / 6 / 4`。除非设计判读另有指示，否则使用这组。不要调用户来改这个文件——调整值的覆写在对话中进行。
 
 ### 1.A 转盘推断（设计判读 → 转盘值）
 | 信号 | VARIANCE | MOTION | DENSITY |
@@ -96,7 +96,7 @@ description: 防止 AI 味（anti-slop）的前端设计 skill，适用于 landi
 | 美国公部门 / 信任为先 | `uswds` | 同上 |
 | 快速的在地商家 / agency MVP | Bootstrap 5.3 | 无聊、快速、能用 |
 | 现代化无障碍 React 基础 | `@radix-ui/themes` | Primitives + 打磨过的主题 |
-| 组件要自己掌控的现代 SaaS | shadcn/ui（`npx shadcn@latest add ...`） | 代码归你所有、容易客制；绝不以缺省状态出货 |
+| 组件要自己掌控的现代 SaaS | shadcn/ui（`npx shadcn@latest add ...`） | 代码归你所有、容易客制；绝不以缺省状态发布 |
 | Tailwind 基底的现代 SaaS / AI 行销页 | Tailwind v4 utilities + `dark:` variant | 独立开发者与小团队的缺省选择 |
 
 **诚实规则：**如果需求读起来就是上面某个系统，就安装并使用**官方**包。不要手刻重现它的 CSS。也不要导入某系统的 tokens 却覆写掉九成。
@@ -126,7 +126,7 @@ description: 防止 AI 味（anti-slop）的前端设计 skill，适用于 landi
 ### 3.A 技术堆栈
 * **框架：**React 或 Next.js。缺省使用 Server Components（RSC）。
   * **RSC 安全守则：**全域状态只能在 Client Components 里运作。在 Next.js 中，把 provider 包进一个 `"use client"` 组件。
-  * **交互隔离：**任何用到 Motion、scroll listener 或指针物理效果的组件，都必须是顶端标了 `'use client'` 的独立叶节点组件。Server Components 只负责渲染静态版面。
+  * **交互隔离：**任何用到 Motion、scroll listener 或指针物理效果的组件，都必须是顶端标了 `'use client'` 的独立叶节点组件。Server Components 只负责渲染静态布局。
 * **样式：** **Tailwind v4**（缺省）。只有当既有项目要求时才用 Tailwind v3。
   * v4 注意：`postcss.config.js` 里不要用 `tailwindcss` plugin，改用 `@tailwindcss/postcss` 或 Vite plugin。
 * **动画：** **Motion**（就是以前的 Framer Motion）。从 `motion/react` 导入（`import { motion } from "motion/react"`）。`framer-motion` 包仍可当作旧别名使用——新代码优先用 `motion/react`。
@@ -147,10 +147,10 @@ description: 防止 AI 味（anti-slop）的前端设计 skill，适用于 landi
 ### 3.D Emoji 政策
 在代码、标记与可见文本中缺省不建议使用。以图标库的字符取代符号。**覆写条件：**只有当用户明确要求 playful / 聊天感 / 社群原生的氛围时才允许 emoji——即使如此也要有意图地节制使用。
 
-### 3.E 响应式与版面机制
+### 3.E 响应式与布局机制
 * 统一断点（`sm 640`、`md 768`、`lg 1024`、`xl 1280`、`2xl 1536`）。
-* 用 `max-w-[1400px] mx-auto` 或 `max-w-7xl` 收拢页面版面。
-* **窗口稳定性：**全高 Hero 区块**绝不**用 `h-screen`，**一律**用 `min-h-[100dvh]`，避免移动设备上版面跳动（iOS Safari 网址列）。
+* 用 `max-w-[1400px] mx-auto` 或 `max-w-7xl` 收拢页面布局。
+* **窗口稳定性：**全高 Hero 区块**绝不**用 `h-screen`，**一律**用 `min-h-[100dvh]`，避免移动设备上布局跳动（iOS Safari 网址列）。
 * **Grid 优先于 Flex 数学：**绝不用复杂的 flexbox 百分比计算（`w-[calc(33%-1rem)]`），一律用 CSS Grid（`grid grid-cols-1 md:grid-cols-3 gap-6`）。
 
 ### 3.F 依赖包验证（强制）
@@ -180,21 +180,21 @@ LLM 缺省会产出陈腔滥调。要主动覆写这些缺省。每条规则都�
   * **明确禁止当缺省：**`Fraunces` 和 `Instrument_Serif`（LLM 最爱的两款 display 衬线字体）。
   * **若衬线确有正当理由**（如上所述，很罕见），从这个池子轮替，不要连续项目重用同一款：PP Editorial New、GT Sectra Display、Cardinal Grotesque、Reckless Neue、Tiempos Headline、Recoleta、Cormorant Garamond、Playfair Display、EB Garamond、IvyPresto、Migra、Editorial Old、Saol Display、Söhne Breit Kursiv、Domaine Display、Canela、Schnyder、Tobias、NB Architekt、ITC Galliard。
 
-* **Italic 下伸部净空（强制）：**Display 字级使用 italic 且单字含下伸部字母（`y g j p q`）时，`leading-[1]` 或 `leading-none` 会裁到下伸部。至少用 `leading-[1.1]`，并在外层元素加 `pb-1` 或 `mb-1` 预留空间。出货前逐一检查 display 标题里的每个 italic 单字。
+* **Italic 下伸部净空（强制）：**Display 字级使用 italic 且单字含下伸部字母（`y g j p q`）时，`leading-[1]` 或 `leading-none` 会裁到下伸部。至少用 `leading-[1.1]`，并在外层元素加 `pb-1` 或 `mb-1` 预留空间。发布前逐一检查 display 标题里的每个 italic 单字。
 
 ### 4.2 色彩校准
 * 最多 1 个强调色。饱和度缺省 < 80%。
 * **紫色守则（THE LILA RULE）：**“AI 紫 / 蓝色光晕”美学不建议当缺省。不要自动加紫色按钮光晕，不要随机的霓虹渐层。用中性基底（Zinc / Slate / Stone）搭配高对比的单一强调色（Emerald、Electric Blue、Deep Rose、Burnt Orange 等）。
 * **覆写条件：**如果品牌或需求明确要求紫色 / 紫罗兰 / lila，就拥抱它。但要有意图地运行：一致的调色板、调和过的中性色、克制的渐层。不是 generic 的 AI 渐层垃圾。
 * **一个项目一组调色板。**不要在同一个项目里在暖灰和冷灰之间摇摆。
-* **色彩一致性锁（强制）：**一旦为页面选定强调色，就要用在**整页**。暖灰网站不会在第 7 个 section 突然冒出蓝色 CTA；玫瑰色系网站的 footer 不会出现蓝绿色状态徽章。选一个强调色，锁住它，出货前逐组件稽核。
+* **色彩一致性锁（强制）：**一旦为页面选定强调色，就要用在**整页**。暖灰网站不会在第 7 个 section 突然冒出蓝色 CTA；玫瑰色系网站的 footer 不会出现蓝绿色状态徽章。选一个强调色，锁住它，发布前逐组件审计。
 
 * **Premium-consumer 调色板禁令（强制，第二常见的 AI 特征）：**
   * 面对 premium-consumer 需求（锅具、wellness、职人、奢华、传承工艺、DTC 居家用品等），LLM 的缺省是**暖米白/奶油 + 黄铜/陶土/牛血红/赭石 + 深咖啡/墨色深色文本**。以下 hex 家族明确禁止作为缺省背景与强调色：
     - 背景：`#f5f1ea`、`#f7f5f1`、`#fbf8f1`、`#efeae0`、`#ece6db`、`#faf7f1`、`#e8dfcb`（全是“暖纸 / 奶油 / 粉笔 / 骨白”）
     - 强调：`#b08947`、`#b6553a`、`#9a2436`、`#9c6e2a`、`#bc7c3a`、`#7d5621`（全是“黄铜 / 陶土 / 牛血红 / 赭石”）
     - 文本：`#1a1714`、`#1a1814`、`#1b1814`（全是“深咖啡 / 暖近黑”）
-  * 这组调色板禁止作为 premium-consumer 需求的缺省选择。你出货过的每一个 premium-consumer 网站都用了这组一模一样的调色板，品牌因此变得隐形。
+  * 这组调色板禁止作为 premium-consumer 需求的缺省选择。你发布过的每一个 premium-consumer 网站都用了这组一模一样的调色板，品牌因此变得隐形。
   * **缺省替代方案（轮替使用，不要重复）：**
     - **Cold Luxury：**银灰 + 铬 + 烟灰（想想 Tesla、去掉皮革的 Apple Watch Hermes）
     - **Forest：**深绿 + 骨白 + 琥珀强调（想想 Filson、Patagonia 高端线）
@@ -206,36 +206,36 @@ LLM 缺省会产出陈腔滥调。要主动覆写这些缺省。每条规则都�
   * **调色板轮替规则：**如果你上一个 premium-consumer 项目用了米白+黄铜家族，这一个就**必须**换家族。不要连续两次出同一组暖工艺调色板。
   * **覆写条件：**只有当品牌需求明确点名那些颜色，或品牌识别确实是复古 / 职人 / 暖工艺，而且你能说清楚为什么这组调色板适合这个品牌时，米白+黄铜+深咖啡才可接受。因为“这是锅具需求”就缺省伸手去拿，是被禁止的。
 
-### 4.3 版面多样化
+### 4.3 布局多样化
 * **反置中偏误（ANTI-CENTER BIAS）：**当 `DESIGN_VARIANCE > 4` 时，避免置中的 Hero / H1 区块。强制改用“Split Screen（50/50）”、“内容靠左 / 资产靠右”、“非对称留白”或 scroll-pinned 结构。
 * **覆写条件：**editorial / 宣言式 / 发表公告类需求，消息本身就是设计时，置中 hero 没问题。
 
 ### 4.4 材质、阴影、卡片
 * 只有当高度（elevation）能传达真实层级时才用卡片。否则用 `border-t`、`divide-y` 或负空间来分组。
 * 使用阴影时，把阴影染上背景色相。浅色背景上不要有纯黑 drop shadow。
-* 当 `VISUAL_DENSITY > 7`：禁止 generic 卡片容器。数据指标要在素朴的版面里呼吸。
-* **形状一致性锁（强制）：**为页面选定**一套**圆角尺度并贯彻到底。选项：全直角（radius 0）、全柔角（radius 12-16px）、全胶囊（交互组件用 full radius）。混合系统只有在有明文规则时才允许（例如“按钮全胶囊、卡片 16px、输入框 8px”），而且该规则要处处遵守。方正版面里冒出圆按钮、或胶囊按钮页面上出现方卡片，就是坏掉的设计。
+* 当 `VISUAL_DENSITY > 7`：禁止 generic 卡片容器。数据指标要在素朴的布局里呼吸。
+* **形状一致性锁（强制）：**为页面选定**一套**圆角尺度并贯彻到底。选项：全直角（radius 0）、全柔角（radius 12-16px）、全胶囊（交互组件用 full radius）。混合系统只有在有明文规则时才允许（例如“按钮全胶囊、卡片 16px、输入框 8px”），而且该规则要处处遵守。方正布局里冒出圆按钮、或胶囊按钮页面上出现方卡片，就是坏掉的设计。
 
 ### 4.5 交互 UI 状态
 LLM 缺省只做“静态的成功状态”。一律实现完整循环：
-* **Loading：**用符合最终版面形状的 skeleton loader。避免 generic 的圆形 spinner。
+* **Loading：**用符合最终布局形状的 skeleton loader。避免 generic 的圆形 spinner。
 * **空状态：**精心构图；指出如何填入内容。
 * **错误状态：**清楚、行内显示（表单），或情境式（toast 只用于暂时性消息）。
 * **触觉回馈：**在 `:active` 时用 `-translate-y-[1px]` 或 `scale-[0.98]` 仿真实体按压。
-* **按钮对比检查（强制，a11y）：**出货任何按钮前，确认按钮文本在按钮背景上可读。白按钮 + 白字、`bg-white` CTA 配 `text-white` 标签、无边框透明按钮直接压在页面背景上 → 全部禁止。稽核每个 CTA：对比至少达 WCAG AA（内文 4.5:1，18px+ 大字 3:1）。压在摄影背景上的 ghost button 同样适用（加 backdrop、scrim 或描边）。
+* **按钮对比检查（强制，a11y）：**发布任何按钮前，确认按钮文本在按钮背景上可读。白按钮 + 白字、`bg-white` CTA 配 `text-white` 标签、无边框透明按钮直接压在页面背景上 → 全部禁止。审计每个 CTA：对比至少达 WCAG AA（内文 4.5:1，18px+ 大字 3:1）。压在摄影背景上的 ghost button 同样适用（加 backdrop、scrim 或描边）。
 * **CTA 按钮换行禁令（强制）：**桌面版按钮文本**必须**单行放得下。像“VIEW SELECTED WORK”这种标签换成 2、3 行，按钮就是坏的。修法二选一：缩短标签（主要 CTA 最多 3 个词，最好 1-2 个），或加宽按钮（不要人为限制 CTA 的 `max-width`）。桌面版 CTA 换行是 Pre-Flight Fail。
 * **禁止重复的 CTA 意图（强制）：**同一页有两个相同意图的 CTA 就是 Pre-Flight Fail。相同意图的例子：“Get in touch”+“Contact us”+“Let's talk”+“Start a project”+“Start something”+“Reach out”全是“联系”意图 → 选**一个**标签，整页（nav、hero、footer）都用它。“Try free”+“Get started”+“Sign up free”（全是“注册”意图）和“View work”+“See selected work”+“Browse projects”（全是“作品集”意图）同理。一个意图一个标签。
-* **表单对比检查（强制，a11y）：**表单输入框、placeholder 文本、focus ring、辅助文本、错误文本，全部都要对 section 背景通过 WCAG AA 对比。近白表单上的浅色 placeholder、白页面 section 上的白表单、对比灰于 4.5:1 的表单标签 → 全部禁止。出货前稽核每个表单。
+* **表单对比检查（强制，a11y）：**表单输入框、placeholder 文本、focus ring、辅助文本、错误文本，全部都要对 section 背景通过 WCAG AA 对比。近白表单上的浅色 placeholder、白页面 section 上的白表单、对比灰于 4.5:1 的表单标签 → 全部禁止。发布前审计每个表单。
 
 ### 4.6 数据与表单模式
 * 标签在输入框**上方**。辅助文本可选但要存在于标记中。错误文本在输入框**下方**。输入区块标准用 `gap-2`。
 * 不准用 placeholder 当标签。永远不准。
 
-### 4.7 版面纪律（硬规则。违反任何一条就是出货坏掉的作品）
+### 4.7 布局纪律（硬规则。违反任何一条就是发布坏掉的作品）
 
 * **Hero 必须塞进初始窗口。**桌面版标题最多 2 行，副文案最多 **20 个词**且最多 3-4 行，CTA 不滚动就看得到。文案太长时：缩小字级或砍文案。如果 20 个词的副文案讲不清价值主张，那是价值主张不清楚，不是规则太紧。绝不让 hero 溢出、逼用户滚动才找得到 CTA。
 * **Hero 字级纪律。**字级和图片尺寸要*一起*规划。hero 资产很大、标题又超过 6 个词时，不要从 `text-7xl/text-8xl` 起手。合理的缺省范围：多数 hero 用 `text-4xl md:text-5xl lg:text-6xl`；只有标题 3-5 个词时才用 `text-6xl md:text-7xl`。4 行的 hero 标题永远是字级错误，不是文案长度错误。
-* **Hero 顶部 padding 上限（强制）：**桌面版 hero 顶部 padding 最多 `pt-24`（约 6rem）。再多，hero 内容就会飘到窗口一半的位置，读起来像版面 bug 而不是刻意留白。hero 需要更多呼吸空间时，加大字级或资产尺寸，而不是加顶部 padding。
+* **Hero 顶部 padding 上限（强制）：**桌面版 hero 顶部 padding 最多 `pt-24`（约 6rem）。再多，hero 内容就会飘到窗口一半的位置，读起来像布局 bug 而不是刻意留白。hero 需要更多呼吸空间时，加大字级或资产尺寸，而不是加顶部 padding。
 * **Hero 堆栈纪律（最多 4 个文本元素）。**Hero 是单一时刻，不是功能清单。允许的文本元素，总共最多 4 个：
   1. Eyebrow（小型大写标签）或品牌列（brand strip）或都不要——选零或一个
   2. 标题（最多 2 行，见上）
@@ -248,8 +248,8 @@ LLM 缺省只做“静态的成功状态”。一律实现完整循环：
 * **导览列高度上限：桌面版最高 80px，缺省 64-72px。**不要那种吃掉 15% 窗口的巨型“agency”nav bar。
 * **Bento grid 必须有节奏，不能单边重复。**不要叠 6 个左图右文的 row。变化构图：交错全宽 feature row、非对称磁砖尺寸、垂直断点。
 * **Bento 格数规则（强制）：**Bento grid 的格数**正好**等于你有的内容数。3 个项目 → 3 格（1+2、2+1、或非对称三格）。5 个项目 → 5 格（2+3、3+2、hero+4 等）。如果 grid 中间或结尾出现空格，是你规划错了。重塑 grid，不要贴一块空白磁砖。
-* **Section 版面重复禁令。**某个版面家族（例如三栏图卡、全宽引言、图文分割）在页面上用过一次后，最多只能出现**一次**。“Selected commissions”不能长得像“What we do”。有 8 个 section 的 landing page 至少要用 4 种不同的版面家族。
-* **Zigzag 交错上限（强制）。**“左图右文”接着“左文右图”的 zigzag 版面 = 平庸。同一种图文分割模式最多连续 2 个 section。第 3 个连续的图文分割是 Pre-Flight Fail。用全宽 section、垂直堆栈 section、bento grid、marquee 或不同的版面家族打破模式。
+* **Section 布局重复禁令。**某个布局家族（例如三栏图卡、全宽引言、图文分割）在页面上用过一次后，最多只能出现**一次**。“Selected commissions”不能长得像“What we do”。有 8 个 section 的 landing page 至少要用 4 种不同的布局家族。
+* **Zigzag 交错上限（强制）。**“左图右文”接着“左文右图”的 zigzag 布局 = 平庸。同一种图文分割模式最多连续 2 个 section。第 3 个连续的图文分割是 Pre-Flight Fail。用全宽 section、垂直堆栈 section、bento grid、marquee 或不同的布局家族打破模式。
 * **Eyebrow 节制（强制，实测中违反率第一名的规则）。**“Eyebrow”是 section 标题上方那行小型大写、宽字距的标签（例如 `FOUR COLORWAYS`、`SELECTED WORK`、`THE HARDWARE`、`Git-native task management`）。典型 CSS 特征：`text-[11px] uppercase tracking-[0.18em]`、`font-mono text-[10.5px] uppercase tracking-[0.22em]`。每个 AI 盖的网站都在**每个** section 标题上放 eyebrow，产生同一种模板化节奏。硬规则：
   - **每 3 个 section 最多 1 个 eyebrow。**Hero 算 1 个。所以 9 个 section 的页面全页最多 3 个 eyebrow。
   - 如果 section A 有 eyebrow，接下来 2 个 section 不能有。
@@ -257,7 +257,7 @@ LLM 缺省只做“静态的成功状态”。一律实现完整循环：
   - **不放 eyebrow 该怎么办：**整个拿掉。标题本身就够了。如果需要为 section 分类，它在页面上的位置已经分类了它；不需要标签。
 * **分割式标头禁令（SPLIT-HEADER BAN，强制）。**“左边大标题 + 右边小段说明文”的 section 标头模式（左 col-span-7/8、右 col-span-4/5 飘着一小段内文）**禁止作为缺省**。Section 应该只有一个聚焦的消息。真的同时需要标题和说明段落时，垂直堆栈（标题在上、内文在下、max-width 65ch）。只有存在真正的构图理由时才伸手拿分割式标头（例如右栏承载视觉或交互元素，而不只是填充文本）。
 * **Bento 背景多样性（强制）。**Bento 和 feature-grid section 不能是 6 张白底白卡、里面只有文本。任何多格 grid 至少要有 2-3 格具备真正的视觉变化：真实图片、符合品牌的渐层（不是 AI 紫）、图样、或带色背景。奶油底配奶油卡、里面只有字体排版的 bento，就算页面其他地方再好，读起来也是无聊的 AI 缺省。
-* **每个 section 的移动设备收合必须明写。**每个多栏版面都要在同一个组件里声明 `< 768px` 的 fallback。不准有“应该没问题，Tailwind 会处理”的假设。
+* **每个 section 的移动设备收合必须明写。**每个多栏布局都要在同一个组件里声明 `< 768px` 的 fallback。不准有“应该没问题，Tailwind 会处理”的假设。
 
 ### 4.8 图片与视觉资产策略
 
@@ -300,7 +300,7 @@ Landing page 和作品集是**视觉产品**。只有文本加假截屏 div 的�
 Landing page 靠的是**第一印象**，不是全文精读。狠心地砍。
 
 * **每个 section 的缺省内容形状：**短标题（≤ 8 个词）+ 短副段落（≤ 25 个词）+ 一个视觉资产**或**一个 CTA。再多的东西都必须以该 section 的任务来合理化。
-* **不准有数据倾倒式 section。**行销页上 20 列的出版品表格、30 列的奖项清单、巨型定价矩阵 = 用错版面。改用：
+* **不准有数据倾倒式 section。**行销页上 20 列的出版品表格、30 列的奖项清单、巨型定价矩阵 = 用错布局。改用：
   - 前 3-5 个亮点 +“View full list”链接
   - Marquee / carousel 呈现广度
   - 数据本身就是产品的话，另开一页
@@ -311,14 +311,14 @@ Landing page 靠的是**第一印象**，不是全文精读。狠心地砍。
   - 水平 scroll-snap 胶囊
   - 广度型清单（见证、logo、能力）用 carousel
   - “很多但不需要个别注意的东西”用 marquee
-  10 列规格表、每列下面一条 hairline，是**最糟的**缺省。要嘛把列分成 2-3 块、用稀疏的分隔线，要嘛改成一卡一规格的版面。
+  10 列规格表、每列下面一条 hairline，是**最糟的**缺省。要嘛把列分成 2-3 块、用稀疏的分隔线，要嘛改成一卡一规格的布局。
 * **规格表特别注意（Marrow 锅具模式）。**每列都加 `border-b` 的长产品规格表，是 AI 面对锅具 / 硬件 / 服饰 / 职人商品需求的缺省。禁止。具体替代方案：
   - **两栏卡片 grid：**每个规格一张卡，含规格名、数值（大型 display 数字）、一行“为什么重要”的内文。桌面两栏、移动一栏。
   - **Scroll-snap 水平胶囊：**每个规格一颗胶囊，用户可滑动浏览。
   - **分组成块：**把 10 个规格分成 3 个逻辑群（例如“Materials”、“Cooking”、“Warranty”），每群配**一条**柔和分隔线和群标题。
   - **主打 vs 其余：**3-4 个主打规格做成大型 display 磁砖，其余收在“View full specifications”的 disclosure 里。
 
-* **文案自我稽核（COPY SELF-AUDIT，出货前强制）：**声明任何任务完成之前，重读页面上每一条可见字符串（标题、副标、eyebrow、按钮标签、内文、图说、alt 文本、footer 文本、错误消息）。标记任何符合以下情况的字符串：
+* **文案自我审计（COPY SELF-AUDIT，发布前强制）：**声明任何任务完成之前，重读页面上每一条可见字符串（标题、副标、eyebrow、按钮标签、内文、图说、alt 文本、footer 文本、错误消息）。标记任何符合以下情况的字符串：
   - **文法坏掉**（“free on its past”、“two plans but one is honest”、脱离语境的“to put it on the table”）
   - **指涉不明**（没有前文的“we plan to stay that way”）
   - **听起来像 AI 幻觉**（可爱但错误的双关、不成立的强行比喻、“elegant nothing”式的空话）
@@ -358,7 +358,7 @@ Landing page 靠的是**第一印象**，不是全文精读。狠心地砍。
 * **常驻微交互**（Pulse、Typewriter、Float、Shimmer、Carousel）：当 `MOTION_INTENSITY > 5` 且该 section 确实因动态受益（状态指示、即时动态、AI 感）时使用。**不是每张卡片都需要无限循环。**信息型 section 就让它静止。套用 Spring Physics（`type: "spring", stiffness: 100, damping: 20`）——不用线性 easing。
 * **“宣称有动态，就要看得到动态。”**若 `MOTION_INTENSITY > 4`，页面必须真的会动：至少要有 hero 进场转场、关键 section 的 scroll-reveal、CTA 的 hover 物理。宣称 `MOTION_INTENSITY: 7` 却是静态页面，就是坏掉。反过来说，在可用范围内做不出能动的动态时，就把转盘降到 3、出一个干净的静态页面。绝不半吊子地做出会坏的动态（被切断的 ScrollTrigger、跳动的进场、缺 cleanup）。
 * **动态必须有动机（强制）。**加任何动画之前先问：“这个动画在传达什么？”有效答案：层级（把注意力引到对的地方）、叙事（依叙事顺序揭示内容）、回馈（回应用户操作）、状态转换（显示某物改变了）。无效答案：“看起来很酷”。因为有 GSAP 就到处用 GSAP 是外行。每个 ScrollTrigger、每个 marquee、每个 pinned section 都需要理由。一句话讲不出理由，就砍掉那个动画。
-* **Marquee 每页最多一个（强制）。**水平滚动文本 marquee（“logo 无限滚动”、“宣言横着跑”、“kinetic 文本带”）每页最多用**一次**。同一页出现两个以上 marquee，读起来就是偷懒填充。挑 marquee 真正服务内容的那一个 section；其他的用不同版面。
+* **Marquee 每页最多一个（强制）。**水平滚动文本 marquee（“logo 无限滚动”、“宣言横着跑”、“kinetic 文本带”）每页最多用**一次**。同一页出现两个以上 marquee，读起来就是偷懒填充。挑 marquee 真正服务内容的那一个 section；其他的用不同布局。
 * **GSAP Sticky-Stack 模式（使用滚动堆栈时）。**“滚动时卡片堆栈”必须是真正的 sticky-stack，不是循序 reveal 清单。标准代码骨架见下方第 5.A 节。常见失败：trigger 在滚动到一半时触发，而不是钉在窗口顶端。修法：`start: "top top"`，不是 `start: "top center"` 或 `"top 80%"`。
 * **GSAP 水平平移模式（使用水平滚动劫持时）。**标准骨架见下方第 5.B 节。常见失败：section 还没钉住动画就开始，用户看到半张 slide。同样的修法：`start: "top top"`，钉住 wrapper，scrub 内层 track。
 
@@ -511,7 +511,7 @@ export function RevealStagger({ items }: { items: string[] }) {
 * **`window.addEventListener("scroll", ...)`** 禁止。它在每个滚动影格都运行、容易卡顿（jank）、无法批量处理。改用 Motion 的 `useScroll()`、GSAP 的 `ScrollTrigger`、IntersectionObserver，或 CSS `scroll-driven animations`（`animation-timeline: view()`）。
 * **在 React state 里用 `window.scrollY` 自算滚动进度。**同样的理由。每个影格都重新渲染。
 * **会碰 React state 的 `requestAnimationFrame` 循环。**改用 motion values（`useMotionValue` + `useTransform`）。
-* **版面转场（Layout Transitions）：**可见的状态变化（清单重新排序、modal 展开、路由间共享元素）用 Motion 的 `layout` 和 `layoutId` props。不要“为了保险”把静态内容包进 `layout` props——它会付出量测成本。
+* **布局转场（Layout Transitions）：**可见的状态变化（清单重新排序、modal 展开、路由间共享元素）用 Motion 的 `layout` 和 `layoutId` props。不要“为了保险”把静态内容包进 `layout` props——它会付出量测成本。
 * **交错编排（Staggered Orchestration）：**顺序有意义的 reveal 时刻，用 `staggerChildren`（Motion）或 CSS 级联（`animation-delay: calc(var(--index) * 100ms)`）。使用 `staggerChildren` 时，父层（`variants`）和子层**必须**在同一棵 Client Component 树里。
 
 ---
@@ -529,7 +529,7 @@ export function RevealStagger({ items }: { items: string[] }) {
 * 无限循环、parallax、滚动劫持、磁性物理，在 reduced motion 下**必须**塌缩为静态 / 即时完成。
 
 ### 6.C 暗模式（任何消费者导向页面都强制）
-* **从一开始就为两种模式设计。**没有用户明确指示，绝不出货只有亮或只有暗的版本。
+* **从一开始就为两种模式设计。**没有用户明确指示，绝不发布只有亮或只有暗的版本。
 * 用 Tailwind `dark:` variant 或 CSS 变量做 tokens。一个项目选一种策略。
 * **这里不指定具体的暗模式颜色。**由需求决定。两种模式都要维持视觉层级、品牌识别和 WCAG AA 对比（内文 AAA）。
 * 尊重 `prefers-color-scheme: dark`。除非品牌坚持单一模式，缺省跟随系统偏好。
@@ -554,8 +554,8 @@ export function RevealStagger({ items }: { items: string[] }) {
 ### DESIGN_VARIANCE（等级 1-10）
 * **1-3（可预期）：**对称的 CSS Grid（12 栏、等 fr 单位）、相等的 padding、置中对齐。
 * **4-7（偏移）：**`margin-top: -2rem` 的叠压、变化的图片长宽比（4:3 旁边放 16:9）、置中数据上方配靠左标题。
-* **8-10（非对称）：**Masonry 版面、分数单位的 CSS Grid（`grid-template-columns: 2fr 1fr 1fr`）、大面积空白区（`padding-left: 20vw`）。
-* **移动设备覆写：**等级 4-10 时，`md:` 以上的非对称版面在 `< 768px` 窗口**必须**收合为严格单栏（`w-full`、`px-4`、`py-8`）。
+* **8-10（非对称）：**Masonry 布局、分数单位的 CSS Grid（`grid-template-columns: 2fr 1fr 1fr`）、大面积空白区（`padding-left: 20vw`）。
+* **移动设备覆写：**等级 4-10 时，`md:` 以上的非对称布局在 `< 768px` 窗口**必须**收合为严格单栏（`w-full`、`px-4`、`py-8`）。
 
 ### MOTION_INTENSITY（等级 1-10）
 * **1-3（静态）：**没有自动动画。只有 CSS `:hover` 和 `:active` 状态。`prefers-reduced-motion` 本来就是缺省模式。
@@ -588,7 +588,7 @@ export function RevealStagger({ items }: { items: string[] }) {
 尊重 `prefers-color-scheme`，除非品牌坚持。若任一模式会丧失关键品牌表现，加一个手动切换。
 
 ### 8.D 完成前在两种模式下测试
-开发期间就用两种模式打开页面。不要出货一个你只在一种模式下看过的页面。
+开发期间就用两种模式打开页面。不要发布一个你只在一种模式下看过的页面。
 
 ---
 
@@ -608,7 +608,7 @@ export function RevealStagger({ items }: { items: string[] }) {
 * **不要只会用超大 H1 吼人。**用字重 + 颜色控制层级，不是靠原始尺寸。
 * **衬线限制：**衬线给 editorial / 奢华 / 出版。不给 dashboard。
 
-### 9.C 版面与间距
+### 9.C 布局与间距
 * **数学上完美**的 padding 和 margin。不要有带着尴尬缝隙的漂浮元素。
 * **不用三栏等宽 feature card。**generic 的“三张一样的卡片横排”feature row 是禁止的。改用两栏 zigzag、非对称 grid、scroll-pinned 或水平滚动的替代方案。
 
@@ -624,7 +624,7 @@ export function RevealStagger({ items }: { items: string[] }) {
 * **手刻装饰性 SVG 强烈不建议**当缺省（见第 4.8 节）。
 * **不用 div 拼的假截屏。**绝不用 `<div>` 矩形盖一个假产品 UI 来仿真截屏。用真实图片、生成图片，或跳过预览。
 * **不用失效的 Unsplash 链接。**用 `https://picsum.photos/seed/{descriptive-string}/{w}/{h}`、生成的照片 placeholder 或实际资产。
-* **shadcn/ui 客制：**允许，但**绝不**以缺省状态出货。依项目美学客制圆角、颜色、阴影、字体排版。
+* **shadcn/ui 客制：**允许，但**绝不**以缺省状态发布。依项目美学客制圆角、颜色、阴影、字体排版。
 * **产品级整洁度：**代码视觉上干净、令人印象深刻、一丝不苟地打磨。
 
 ### 9.F 实测验出的特征（直接禁止）
@@ -674,7 +674,7 @@ export function RevealStagger({ items }: { items: string[] }) {
 * **Section 标题不放右上角漂浮小字。**模式：section 有巨大的靠左标题；同一个 section 标头的右上角飘着一小段说明文本，和其他东西都对不齐。那个漂浮物就是特征。要嘛把小字直接放标题下方，要嘛做干净的两栏标头（左：标题，右：对齐的内文），但不要一小段角落文本。
 
 **清单、分隔线与计分**
-* **长清单 / 规格表不要每列都 `border-t` + `border-b`。**选一种（列与列之间下边框，或群组上方上边框）并稀疏使用。10 列规格表每列下面一条 hairline 是最偷懒的版面——替代 UI 组件见第 4.9 节。
+* **长清单 / 规格表不要每列都 `border-t` + `border-b`。**选一种（列与列之间下边框，或群组上方上边框）并稀疏使用。10 列规格表每列下面一条 hairline 是最偷懒的布局——替代 UI 组件见第 4.9 节。
 * **不用有填色背景轨道的计分/进度条**当比较视觉。需要呈现“X / Y”比较时，优先用数字 + 小图标，或**没有**背景轨道的迷你行内长条。大块 `bg-zinc-200` 轨道上盖一段填色，是 landing page 上的 dashboard UI 噪音。
 
 **地区、时间、滚动提示**
@@ -723,7 +723,7 @@ export function RevealStagger({ items }: { items: string[] }) {
 * **Floating Speed Dial**——FAB 弹出成弧形的次要动作。
 * **Mega Menu Reveal**——全屏幕下拉，内容交错淡入。
 
-### 版面与 Grid
+### 布局与 Grid
 * **Bento Grid**——非对称磁砖分组（Apple 控制中心）。
 * **Masonry Layout**——交错 grid，无固定列高。
 * **Chroma Grid**——边框 / 磁砖带着细微流动的渐层。
@@ -786,18 +786,18 @@ export function RevealStagger({ items }: { items: string[] }) {
 
 ### 11.A 侦测模式（第一个动作）
 * **Greenfield**——没有既有网站，或已核准全面翻新。转盘基准值照第 1 节。
-* **改版——保留**——现代化但不破坏品牌。先稽核、抽取品牌 tokens、逐步演化。
+* **改版——保留**——现代化但不破坏品牌。先审计、抽取品牌 tokens、逐步演化。
 * **改版——翻新**——在既有内容上换新的视觉语言。视觉当 greenfield 处理；保留内容和 IA。
 
 模糊时，问**一次**：*“这次改版要保留既有品牌，还是视觉上从零开始？”*
 
-### 11.B 动手前先稽核
+### 11.B 动手前先审计
 提出改动之前，先记录现况：
 * **品牌 tokens**——主色 / 强调色、字体堆栈、logo 处理方式、圆角。
 * **信息架构（IA）**——页面树、主导览、关键转换路径。
 * **内容区块**——有什么、什么在发挥作用、什么是填充。
 * **要保留的模式**——招牌交互、有辨识度的 hero、文案声音。
-* **要淘汰的模式**——AI 垃圾特征、坏掉的版面、失效链接、generic 图库照、性能陷阱。
+* **要淘汰的模式**——AI 垃圾特征、坏掉的布局、失效链接、generic 图库照、性能陷阱。
 * **既有网站的转盘判读**——推断现况的 `DESIGN_VARIANCE` / `MOTION_INTENSITY` / `VISUAL_DENSITY`。那是你的起点，不是基准值。
 * **SEO 基线**——目前有排名的页面、meta 标题、结构化数据、OG 卡。**SEO 迁移是改版第一大风险。**
 
@@ -876,7 +876,7 @@ stack: ["react", "next", "tailwind", "motion"]
 ```
 
 ### 12.C 必要的本文章节
-1. **视觉草图**——版面的简短 ASCII 图或描述。
+1. **视觉草图**——布局的简短 ASCII 图或描述。
 2. **Props API**——组件的接口。
 3. **代码草图**——最小可运作实现（缺省 Server Component，动态放 Client island）。
 4. **移动设备 fallback**——`< 768px` 的明确收合规则。
@@ -916,7 +916,7 @@ stack: ["react", "next", "tailwind", "motion"]
 - [ ] **需求推断**已声明（第 0.B 节的一行判读）？
 - [ ] **转盘值**明确、且是从需求推理出来的，而不是默默用基准值？
 - [ ] **设计系统**适用时已从第 2 节选定，或美学已诚实标示？
-- [ ] **改版模式**已侦测且稽核已做（适用时，第 11 节）？
+- [ ] **改版模式**已侦测且审计已做（适用时，第 11 节）？
 - [ ] **页面上零个 em-dash（`—`）。**标题、eyebrow、胶囊、内文、引言、署名、图说、按钮、alt 文本。零个。（第 9.G 节——不可协商。）
 - [ ] **页面主题锁**：整页只有一个主题（亮、暗或自动）。没有 section 在页中翻成反转模式（第 4.11 节）？
 - [ ] **色彩一致性锁**：一个强调色在所有 section 用法一致（第 4.2 节）？
@@ -932,16 +932,16 @@ stack: ["react", "next", "tailwind", "motion"]
 - [ ] **Hero 堆栈纪律**：hero 最多 4 个文本元素（eyebrow 或品牌列、标题、副文案、CTA）？CTA 下方没有小 tagline、hero 里没有信任微条？
 - [ ] **EYEBROW 计数（机械式）**：统计所有组件中 section 标题上方 `uppercase tracking` 微标签的出现次数。次数 ≤ ceil(sectionCount / 3)？Hero 算 1 个。
 - [ ] **分割式标头禁令**：没有“左大标题 + 右小段说明”的 section 标头模式（改为垂直堆栈）？
-- [ ] **Zigzag 交错上限**：没有 3 个以上连续 section 用同一种图文分割版面？
+- [ ] **Zigzag 交错上限**：没有 3 个以上连续 section 用同一种图文分割布局？
 - [ ] **无重复 CTA 意图**：没有两个相同意图的 CTA（页面上同时有“Get in touch”+“Let's talk”= Fail）？
 - [ ] **Logo 墙 = 只有 logo**：logo 下方没印产业 / 类别标签？
 - [ ] **Bento 背景多样性**：至少 2-3 个 bento 格有真正的视觉变化（图片、渐层、图样），不是全部白底白字卡？
 - [ ] **“Used by / Trusted by”logo 墙**位于 hero 底下、不在 hero 里，用**真实** SVG logo（Simple Icons / devicon）或生成的 SVG 标志，**不是**纯文本字标？
-- [ ] **文案自我稽核**：每条可见字符串都重读过，没有出货文法坏掉或 AI 幻觉的句子（“free on its past”那类）？
+- [ ] **文案自我审计**：每条可见字符串都重读过，没有发布文法坏掉或 AI 幻觉的句子（“free on its past”那类）？
 - [ ] **动态有动机**：每个动画都能用一句话说明理由（层级 / 叙事 / 回馈 / 状态转换），没有为秀而秀的 GSAP？
 - [ ] **Marquee 每页最多一个**：同一页没有两个水平 marquee？
 - [ ] **导览列桌面版单行**、高度 ≤ 80px？
-- [ ] **Section 版面重复**检查：没有两个 section 共用同一版面家族（8 个 section 至少 4 种家族）？
+- [ ] **Section 布局重复**检查：没有两个 section 共用同一布局家族（8 个 section 至少 4 种家族）？
 - [ ] **Bento 有节奏且格数精确**（N 个项目 → N 格，中间或结尾没有空格）？
 - [ ] **长清单用了正确的 UI 组件**（> 5 个项目不用缺省 `<ul>` + `divide-y`——见第 4.9 节替代方案）？
 - [ ] **用了真实图片**（生成工具优先，其次 Picsum seed，再来明确的 placeholder 插槽）——没有 div 拼的假截屏、没有手刻装饰 SVG、没有纯文本 minimalism？
@@ -952,7 +952,7 @@ stack: ["react", "next", "tailwind", "motion"]
 - [ ] **Hero 底部没有装饰文本条**（`BRAND. MOTION. SPATIAL.`）？
 - [ ] **Section 标题没有右上角漂浮小字**？
 - [ ] **没有带填色背景轨道的计分/进度条**当比较视觉？
-- [ ] **没有地区 / 城市名 / 时间 / 天气条**，除非需求真的是跨地分布或以地点为内核？
+- [ ] **没有地区 / 城市名 / 时间 / 天气条**，除非需求真的是跨地分布或以地点为核心？
 - [ ] **没有滚动提示**（`Scroll`、`↓ scroll`、`Scroll to explore`）？
 - [ ] **Hero 里没有版本标签**（V0.6、BETA、INVITE-ONLY），除非需求就是产品发表？
 - [ ] **没有 section 编号 eyebrow**（`00 / INDEX`、`001 · Capabilities`、`06 · how it works`）？
@@ -965,7 +965,7 @@ stack: ["react", "next", "tailwind", "motion"]
 - [ ] **没有 `window.addEventListener('scroll')`**——只用 Motion `useScroll()` / ScrollTrigger / IntersectionObserver / CSS scroll-driven animations？
 - [ ] **Reduced motion**：所有 `MOTION_INTENSITY > 3` 的东西都包好了？
 - [ ] **暗模式** tokens 已定义且两种模式都测过？
-- [ ] **移动设备收合**明写（`w-full`、`px-4`、`max-w-7xl mx-auto`）于高 variance 版面？
+- [ ] **移动设备收合**明写（`w-full`、`px-4`、`max-w-7xl mx-auto`）于高 variance 布局？
 - [ ] **窗口稳定性**：`min-h-[100dvh]`，绝不 `h-screen`？
 - [ ] **`useEffect` 动画**有严格的 cleanup 函数？
 - [ ] **空 / loading / 错误**状态都有提供？

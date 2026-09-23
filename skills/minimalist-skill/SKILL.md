@@ -7,7 +7,7 @@ description: 干净的编辑风（editorial）接口。暖色调单色（warm mo
 
 ## 1. Protocol 总览
 名称：Premium Utilitarian Minimalism & Editorial UI
-说明：一套高端的前端工程指令，用来产出高度精致、极简到底、“文档感（document-style）”的网页接口，类似顶级 workspace 平台的风格。本 protocol 严格运行高对比的暖色调单色色盘、量身打造的字体排版阶层、讲究的结构性大尺度留白（macro-whitespace）、bento grid 版面，以及搭配刻意选用之低饱和粉彩点缀色的超扁平组件架构。它主动排除一般常见的 generic SaaS 设计潮流。
+说明：一套高端的前端工程指令，用来产出高度精致、极简到底、“文档感（document-style）”的网页接口，类似顶级 workspace 平台的风格。本 protocol 严格运行高对比的暖色调单色色盘、量身打造的字体排版阶层、讲究的结构性大尺度留白（macro-whitespace）、bento grid 布局，以及搭配刻意选用之低饱和粉彩点缀色的超扁平组件架构。它主动排除一般常见的 generic SaaS 设计潮流。
 
 ## 2. 绝对负面约束（禁用元素）
 AI 必须严格避免以下常见的网页开发缺省做法：
@@ -41,7 +41,7 @@ AI 必须严格避免以下常见的网页开发缺省做法：
 
 ## 5. 组件规格
 - Bento Box 功能格（feature grid）：
-  - 采用不对称的 CSS Grid 版面。
+  - 采用不对称的 CSS Grid 布局。
   - 卡片边框必须精确为 `border: 1px solid #EAEAEA`。
   - border-radius 必须俐落：最多 `8px` 或 `12px`。
   - 内距必须充裕（例如 `24px` 到 `40px`）。
@@ -75,7 +75,7 @@ AI 必须严格避免以下常见的网页开发缺省做法：
 - 性能：只通过 `transform` 与 `opacity` 做动画。不使用会触发 layout 的属性（`top`、`left`、`width`、`height`）。`will-change: transform` 节制使用，且只用在正在动的元素上。
 
 ## 8. 运行 Protocol
-接到撰写前端代码（HTML、React、Tailwind、Vue）或设计版面的任务时：
+接到撰写前端代码（HTML、React、Tailwind、Vue）或设计布局的任务时：
 1. 先创建大尺度留白。section 之间使用大量垂直内距（例如 Tailwind 的 `py-24` 或 `py-32`）。
 2. 将主要文本内容宽度限制在 `max-w-4xl` 或 `max-w-5xl`。
 3. 立刻套用客制的字体排版阶层与单色色彩变量。
