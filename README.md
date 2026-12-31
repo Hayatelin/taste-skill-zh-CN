@@ -1,5 +1,18 @@
 # Taste Skill 简体中文版（taste-skill-zh-CN）
 
+## 版本说明
+
+这里的翻译对应原版 commit [`e988add`](https://github.com/Leonxlnx/taste-skill/commit/e988add20dab0fa97d7a76781c48961c8184288e)（2026-07-23），之后原版的改动都没有收进来。最新内容请看原版 [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)。
+
+原版后来的主要变动（依原版 [CHANGELOG](https://github.com/Leonxlnx/taste-skill/blob/main/CHANGELOG.md)，查到 2026-12-26 为止）：
+
+- 主 skill `design-taste-frontend` 在 2.0.0（2026-10-13）整个重写，名称没变。这里的 `skills/taste-skill` 是重写前的旧版。
+- 图像类 skill 移到 [Leonxlnx/imagegen-skills](https://github.com/Leonxlnx/imagegen-skills)，其他旧款多数移到 [Leonxlnx/taste-skill-classics](https://github.com/Leonxlnx/taste-skill-classics)。
+
+这里的 skill 都没有设置 `disable-model-invocation`，全部装起来时可能同时自动启动、规则互相干扰。建议只复制你要用的那一个文件夹，做法见下方“手动复制”的最后一段。`skills/taste-skill` 和原版现在的主 skill 同名，两份不要同时装。
+
+---
+
 > 专治 AI 做出来的接口一看就知道是 AI 做的。
 
 这是 [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) 的**简体中文本地化版本**。原项目是 2026 年最受注目的 agent skill 之一，用一整套设计规则取代 AI 的缺省审美，让产出的接口不再是那种千篇一律的样板长相。
@@ -21,6 +34,8 @@ taste-skill 的做法是在动手之前先强制 agent 读懂情境——这是�
 ---
 
 ## 内容
+
+以下是 2026-07-23 当时的 skill 清单，不是原版现状。
 
 **核心设计 skill**
 
